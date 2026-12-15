@@ -6,6 +6,7 @@ import { PORTFOLIO, Category } from "@/data/portfolio";
 const CATEGORIES: Category[] = ["All", "AI & Vision", "Data Analytics", "Systems & Web"];
 
 const NAV_LINKS = [
+  { label: "Home", href: "#home" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Background", href: "#experience" },
@@ -25,6 +26,13 @@ export default function PortfolioPage() {
     selectedCategory === "All"
       ? PORTFOLIO.projects
       : PORTFOLIO.projects.filter((project) => project.category === selectedCategory);
+
+  const scrollToHome = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.history.replaceState(null, "", "/");
+  };
 
   const handleCopyEmail = async () => {
     await navigator.clipboard.writeText(PORTFOLIO.email);
@@ -89,9 +97,9 @@ export default function PortfolioPage() {
       <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <a
-            href="#top"
-            onClick={() => setMobileMenuOpen(false)}
-            className="font-mono text-sm font-semibold text-sky-400"
+            href="/"
+            onClick={scrollToHome}
+            className="font-mono text-sm font-semibold text-sky-400 transition hover:text-sky-300"
           >
             {PORTFOLIO.name}
           </a>
@@ -101,7 +109,8 @@ export default function PortfolioPage() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={link.href === "#home" ? "/" : link.href}
+                onClick={link.href === "#home" ? scrollToHome : undefined}
                 className="transition hover:text-slate-100"
               >
                 {link.label}
@@ -113,7 +122,7 @@ export default function PortfolioPage() {
               rel="noopener noreferrer"
               className="rounded-md border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-400 transition hover:bg-sky-500/20"
             >
-              Resume â†—
+              Resume ↗
             </a>
           </div>
 
@@ -144,8 +153,14 @@ export default function PortfolioPage() {
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  href={link.href === "#home" ? "/" : link.href}
+                  onClick={(e) => {
+                    if (link.href === "#home") {
+                      scrollToHome(e);
+                    } else {
+                      setMobileMenuOpen(false);
+                    }
+                  }}
                   className="rounded-lg px-2 py-1.5 text-slate-300 transition hover:bg-slate-900 hover:text-sky-400"
                 >
                   {link.label}
@@ -167,7 +182,7 @@ export default function PortfolioPage() {
 
       <main className="mx-auto w-full max-w-5xl flex-1 space-y-24 px-6 py-16">
         {/* Hero */}
-        <section className="space-y-6">
+        <section id="home" className="space-y-6">
           <p className="font-mono text-sm text-sky-400">{PORTFOLIO.availability}</p>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             {PORTFOLIO.name}
@@ -236,7 +251,7 @@ export default function PortfolioPage() {
                   </span>
                   <h3 className="text-lg font-semibold text-slate-100">{project.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-400">{project.summary}</p>
-                  <p className="font-mono text-xs text-emerald-400">â†³ {project.metric}</p>
+                  <p className="font-mono text-xs text-emerald-400">↳ {project.metric}</p>
                 </div>
 
                 <div className="mt-6 space-y-4">
@@ -257,16 +272,19 @@ export default function PortfolioPage() {
                       rel="noopener noreferrer"
                       className="text-sky-400 hover:underline"
                     >
-                      Source Code â†’
+                      Source Code →
                     </a>
                     {project.demoUrl && (
                       <a
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-slate-300 hover:underline"
+                        className="text-emerald-400 hover:underline"
                       >
-                        Live Demo â†’
+                        {project.demoUrl.includes("youtube.com") ||
+                        project.demoUrl.includes("youtu.be")
+                          ? "Video Demo →"
+                          : "Live Demo →"}
                       </a>
                     )}
                   </div>
@@ -310,7 +328,7 @@ export default function PortfolioPage() {
                 <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-sky-400" />
                 <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
                   <h3 className="font-semibold text-slate-100">
-                    {item.role} Â· <span className="text-sky-400">{item.organization}</span>
+                    {item.role} · <span className="text-sky-400">{item.organization}</span>
                   </h3>
                   <span className="font-mono text-xs text-slate-400">{item.period}</span>
                 </div>
@@ -331,7 +349,7 @@ export default function PortfolioPage() {
               <div className="space-y-3">
                 <h2 className="text-2xl font-bold tracking-tight">Get in Touch</h2>
                 <p className="text-sm leading-relaxed text-slate-400">
-                  Interested in hiring for Software Development, Data Analytics, or AI/HPC rolesâ€”or collaborating on a technical project? Send a message or reach out directly.
+                  Interested in hiring for Software Development, Data Analytics, or AI/HPC roles—or collaborating on a technical project? Send a message or reach out directly.
                 </p>
               </div>
 
@@ -438,7 +456,7 @@ export default function PortfolioPage() {
           <div className="space-y-1">
             <p className="font-mono text-sm font-semibold text-slate-200">{PORTFOLIO.name}</p>
             <p className="text-xs text-slate-400">
-              Â© 2026 Â· Built with Next.js, TypeScript & Tailwind CSS
+              © 2026 · Built with Next.js, TypeScript & Tailwind CSS
             </p>
           </div>
 
@@ -468,10 +486,11 @@ export default function PortfolioPage() {
               Resume
             </a>
             <a
-              href="#top"
+              href="/"
+              onClick={scrollToHome}
               className="rounded-md border border-slate-800 px-2.5 py-1 text-slate-300 transition hover:border-slate-600 hover:text-white"
             >
-              Back to top â†‘
+              Back to top ↑
             </a>
           </div>
         </div>

@@ -30,13 +30,16 @@ export const PORTFOLIO = {
   resumePath: "/resume.pdf",
   projects: [
     {
+      
       title: "Multiple Fruit Quality Assessment System",
       category: "AI & Vision",
       summary:
-        "Deep learning vision system detecting and classifying fruits (apple, banana, mango, orange) as fresh or rotten using MobileNetV2 transfer learning and OpenCV preprocessing.",
+        "Real-time embedded vision system classifying fruits and grading quality (Good, Average, Bad) using MobileNetV2 transfer learning, OpenCV preprocessing, and cloud logging via Google Drive API.",
       metric: "Deployed via TensorFlow Lite on Raspberry Pi 4B",
       stack: ["Python", "TensorFlow", "TensorFlow Lite", "OpenCV", "Raspberry Pi"],
-      githubUrl: "https://github.com/B-shital-B",
+      githubUrl: "https://github.com/B-shital-B/Multiple-fruit-quality-assessment",
+      demoUrl: "https://www.youtube.com/watch?v=DMkw4FQuWWo",
+    
     },
     {
       title: "OpenCV Image Effects Studio",
