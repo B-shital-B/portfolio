@@ -23,6 +23,8 @@ export const PORTFOLIO = {
   availability: "Open to full-time & remote roles in Software, Data & AI",
   bio: "Engineering graduate with a B.E. in Electronics & Telecommunication and a Diploma in Computer Engineering. Experienced in C++, Python, SQL, web development, deep learning, and high-performance computing.",
   email: "shitalbhadre2002@gmail.com",
+  location: "Pune, Maharashtra, India",
+  web3formsAccessKey: "239a3c90-f1c4-4a51-a87e-df47bfa19684",
   github: "https://github.com/B-shital-B",
   linkedin: "https://linkedin.com/in/shital-bhadre",
   resumePath: "/resume.pdf",
