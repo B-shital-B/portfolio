@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { PORTFOLIO, Category } from "@/data/portfolio";
@@ -113,7 +113,7 @@ export default function PortfolioPage() {
               rel="noopener noreferrer"
               className="rounded-md border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-400 transition hover:bg-sky-500/20"
             >
-              Resume ↗
+              Resume â†—
             </a>
           </div>
 
@@ -236,7 +236,7 @@ export default function PortfolioPage() {
                   </span>
                   <h3 className="text-lg font-semibold text-slate-100">{project.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-400">{project.summary}</p>
-                  <p className="font-mono text-xs text-emerald-400">↳ {project.metric}</p>
+                  <p className="font-mono text-xs text-emerald-400">â†³ {project.metric}</p>
                 </div>
 
                 <div className="mt-6 space-y-4">
@@ -257,7 +257,7 @@ export default function PortfolioPage() {
                       rel="noopener noreferrer"
                       className="text-sky-400 hover:underline"
                     >
-                      Source Code →
+                      Source Code â†’
                     </a>
                     {project.demoUrl && (
                       <a
@@ -266,7 +266,7 @@ export default function PortfolioPage() {
                         rel="noopener noreferrer"
                         className="text-slate-300 hover:underline"
                       >
-                        Live Demo →
+                        Live Demo â†’
                       </a>
                     )}
                   </div>
@@ -310,7 +310,7 @@ export default function PortfolioPage() {
                 <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-sky-400" />
                 <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
                   <h3 className="font-semibold text-slate-100">
-                    {item.role} · <span className="text-sky-400">{item.organization}</span>
+                    {item.role} Â· <span className="text-sky-400">{item.organization}</span>
                   </h3>
                   <span className="font-mono text-xs text-slate-400">{item.period}</span>
                 </div>
@@ -331,7 +331,7 @@ export default function PortfolioPage() {
               <div className="space-y-3">
                 <h2 className="text-2xl font-bold tracking-tight">Get in Touch</h2>
                 <p className="text-sm leading-relaxed text-slate-400">
-                  Interested in hiring for Software Development, Data Analytics, or AI/HPC roles—or collaborating on a technical project? Send a message or reach out directly.
+                  Interested in hiring for Software Development, Data Analytics, or AI/HPC rolesâ€”or collaborating on a technical project? Send a message or reach out directly.
                 </p>
               </div>
 
@@ -438,7 +438,7 @@ export default function PortfolioPage() {
           <div className="space-y-1">
             <p className="font-mono text-sm font-semibold text-slate-200">{PORTFOLIO.name}</p>
             <p className="text-xs text-slate-400">
-              © {new Date().getFullYear()} · Built with Next.js, TypeScript & Tailwind CSS
+              Â© 2026 Â· Built with Next.js, TypeScript & Tailwind CSS
             </p>
           </div>
 
@@ -471,7 +471,7 @@ export default function PortfolioPage() {
               href="#top"
               className="rounded-md border border-slate-800 px-2.5 py-1 text-slate-300 transition hover:border-slate-600 hover:text-white"
             >
-              Back to top ↑
+              Back to top â†‘
             </a>
           </div>
         </div>
